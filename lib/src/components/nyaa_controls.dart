@@ -124,7 +124,7 @@ class NyaaButton extends StatelessWidget {
         onPressed: onPressed,
         icon: icon == null ? const SizedBox.shrink() : Icon(icon),
         label: Text(label),
-        style: TextButton.styleFrom(foregroundColor: palette.accent),
+        style: TextButton.styleFrom(foregroundColor: palette.actionAccent),
       ),
       NyaaButtonVariant.destructive => FilledButton.icon(
         onPressed: onPressed,
@@ -299,13 +299,18 @@ class NyaaSelect<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<T>(
-      initialValue: value,
-      items: items,
-      onChanged: onChanged,
+    return InputDecorator(
       decoration: InputDecoration(
         labelText: label,
         border: const OutlineInputBorder(borderRadius: NyaaRadii.rSm),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<T>(
+          value: value,
+          isExpanded: true,
+          items: items,
+          onChanged: onChanged,
+        ),
       ),
     );
   }

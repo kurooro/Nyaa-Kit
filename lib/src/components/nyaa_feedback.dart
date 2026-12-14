@@ -66,15 +66,17 @@ class NyaaLoadingState extends StatelessWidget {
 class NyaaOfflineState extends StatelessWidget {
   const NyaaOfflineState({
     super.key,
+    this.title = 'Hors ligne',
     this.message = 'Contenu disponible hors ligne',
   });
 
+  final String title;
   final String? message;
 
   @override
   Widget build(BuildContext context) => _StateLayout(
     icon: Icons.cloud_off_outlined,
-    title: 'Hors ligne',
+    title: title,
     message: message,
   );
 }

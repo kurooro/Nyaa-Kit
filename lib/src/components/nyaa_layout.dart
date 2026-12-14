@@ -211,14 +211,19 @@ class NyaaPage extends StatelessWidget {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1440),
-        child: Padding(
-          padding:
-              padding ??
-              const EdgeInsets.symmetric(
-                horizontal: NyaaSpace.md,
-                vertical: NyaaSpace.lg,
-              ),
-          child: child,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final pagePadding =
+                padding ??
+                EdgeInsets.symmetric(
+                  horizontal:
+                      constraints.maxWidth >= NyaaBreakpoints.pagePadding
+                      ? NyaaSpace.gutter
+                      : NyaaSpace.md,
+                  vertical: NyaaSpace.lg,
+                );
+            return Padding(padding: pagePadding, child: child);
+          },
         ),
       ),
     );

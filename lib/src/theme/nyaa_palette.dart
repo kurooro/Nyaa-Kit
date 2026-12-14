@@ -91,7 +91,7 @@ class NyaaPalette extends ThemeExtension<NyaaPalette> {
       onAccent: tone(0.135, saturation * 0.90),
       textHigh: tone(0.135, saturation * 0.90),
       textMid: tone(0.360, saturation * 0.55),
-      textLow: tone(0.540, saturation * 0.40),
+      textLow: tone(0.360, saturation * 0.40),
       hairline: tone(0.855, saturation * 0.70),
       clayLight: Colors.white,
       clayShadow: tone(0.62, saturation * 0.90),
@@ -127,6 +127,11 @@ class NyaaPalette extends ThemeExtension<NyaaPalette> {
   final Color danger;
 
   bool get isDark => brightness == Brightness.dark;
+
+  Color get actionAccent =>
+      contrastRatio(isDark ? accentSoft : brand, canvas) >= 4.5
+      ? (isDark ? accentSoft : brand)
+      : textHigh;
 
   static double contrastRatio(Color first, Color second) {
     final firstIsLight = first.computeLuminance() >= second.computeLuminance();

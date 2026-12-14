@@ -63,5 +63,5 @@ Cards accept already-formatted strings and never interpret progress or dates.
 
 `NyaaEmptyState(title, message, action, icon)`,
 `NyaaErrorState(title, message, onRetry, retryLabel)`,
-`NyaaLoadingState(label)`, `NyaaOfflineState(message)`.
+`NyaaLoadingState(label)`, `NyaaOfflineState(title, message)`.
 Applications supply localized copy and determine when each state applies.

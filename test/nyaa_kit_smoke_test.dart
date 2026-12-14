@@ -48,6 +48,44 @@ void main() {
     expect(theme.extension<NyaaPalette>(), isNotNull);
   });
 
+  test('theme foregrounds maintain readable contrast across seeds', () {
+    for (final seed in [
+      NyaaPalette.kSeed,
+      const Color(0xFF176B87),
+      const Color(0xFFC46A18),
+    ]) {
+      for (final brightness in Brightness.values) {
+        final theme = brightness == Brightness.light
+            ? NyaaTheme.light(seed: seed)
+            : NyaaTheme.dark(seed: seed);
+        final scheme = theme.colorScheme;
+        expect(
+          NyaaPalette.contrastRatio(
+            scheme.onPrimaryContainer,
+            scheme.primaryContainer,
+          ),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          NyaaPalette.contrastRatio(
+            scheme.onSecondaryContainer,
+            scheme.secondaryContainer,
+          ),
+          greaterThanOrEqualTo(4.5),
+        );
+        final palette = theme.extension<NyaaPalette>()!;
+        expect(
+          NyaaPalette.contrastRatio(palette.textLow, palette.canvas),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          NyaaPalette.contrastRatio(palette.actionAccent, palette.canvas),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    }
+  });
+
   test('defines shared dimensions and ratios', () {
     expect(NyaaSpace.md, 16);
     expect(NyaaRadii.md, 20);
@@ -85,6 +123,22 @@ void main() {
     );
 
     expect(find.byKey(const Key('nyaa-image-fallback')), findsOneWidget);
+  });
+
+  testWidgets('offline state accepts localized title and message', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: NyaaTheme.light(),
+        home: const Scaffold(
+          body: NyaaOfflineState(title: 'Local only', message: 'Stored here'),
+        ),
+      ),
+    );
+
+    expect(find.text('Local only'), findsOneWidget);
+    expect(find.text('Stored here'), findsOneWidget);
   });
 
   testWidgets('NyaaNavigationShell adapts at mobile width', (tester) async {

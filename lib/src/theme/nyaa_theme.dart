@@ -6,6 +6,12 @@ import 'nyaa_palette.dart';
 class NyaaTheme {
   const NyaaTheme._();
 
+  static Color _readableOn(Color background) {
+    final whiteContrast = NyaaPalette.contrastRatio(Colors.white, background);
+    final blackContrast = NyaaPalette.contrastRatio(Colors.black, background);
+    return whiteContrast >= blackContrast ? Colors.white : Colors.black;
+  }
+
   static ThemeData light({Color seed = NyaaPalette.kSeed}) =>
       _build(NyaaPalette.fromSeed(seed, Brightness.light));
 
@@ -18,13 +24,13 @@ class NyaaTheme {
       primary: p.accentSoft,
       onPrimary: p.onAccent,
       primaryContainer: p.brand,
-      onPrimaryContainer: p.textHigh,
+      onPrimaryContainer: _readableOn(p.brand),
       secondary: p.accent,
       onSecondary: p.onAccent,
       secondaryContainer: p.brandDeep,
-      onSecondaryContainer: p.textHigh,
+      onSecondaryContainer: _readableOn(p.brandDeep),
       tertiary: p.brandBright,
-      onTertiary: p.textHigh,
+      onTertiary: _readableOn(p.brandBright),
       error: p.danger,
       onError: p.isDark ? p.voidBg : Colors.white,
       surface: p.surface,
@@ -121,6 +127,12 @@ class NyaaTheme {
     headlineSmall: TextStyle(
       fontSize: 21,
       height: 1.2,
+      fontWeight: FontWeight.w600,
+      color: p.textHigh,
+    ),
+    titleLarge: TextStyle(
+      fontSize: 18,
+      height: 1.25,
       fontWeight: FontWeight.w600,
       color: p.textHigh,
     ),

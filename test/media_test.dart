@@ -32,6 +32,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('release card content fits its configured rail height', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: NyaaTheme.light(),
+        home: const Scaffold(
+          body: SizedBox(
+            width: 330,
+            height: 124,
+            child: NyaaReleaseCard(
+              title: 'Les sentiers de cuivre',
+              chapterTitle: 'Chapitre 12',
+              releaseLabel: '14/12/2026',
+              badge: 'Nouveau',
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('hero actions fit on a small phone', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));

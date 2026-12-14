@@ -1,7 +1,7 @@
 name: nyaa_kit
 description: Design system, tokens, navigation shell and generic components for Nya apps.
 publish_to: none
-version: 0.1.0
+version: 0.1.1
 
 environment:
   sdk: ^3.14.0

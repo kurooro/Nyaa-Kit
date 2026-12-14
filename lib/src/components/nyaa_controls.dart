@@ -361,16 +361,19 @@ class NyaaSettingTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: NyaaSpace.md,
-        vertical: NyaaSpace.xxs,
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: NyaaSpace.md,
+          vertical: NyaaSpace.xxs,
+        ),
+        leading: leading,
+        title: Text(title),
+        subtitle: subtitle == null ? null : Text(subtitle!),
+        trailing: trailing,
+        onTap: onTap,
       ),
-      leading: leading,
-      title: Text(title),
-      subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: trailing,
-      onTap: onTap,
     );
   }
 }

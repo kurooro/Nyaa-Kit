@@ -198,7 +198,10 @@ class NyaaWideCard extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(NyaaSpace.md),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: NyaaSpace.md,
+                  vertical: NyaaSpace.sm,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -211,7 +214,7 @@ class NyaaWideCard extends StatelessWidget {
                     if (subtitle != null)
                       Text(
                         subtitle!,
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     if (metadata.isNotEmpty)

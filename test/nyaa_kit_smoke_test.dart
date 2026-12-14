@@ -4,7 +4,7 @@ import 'package:nyaa_kit/nyaa_kit.dart';
 
 void main() {
   test('exports the package version and default brand seed', () {
-    expect(nyaaKitVersion, '0.1.0');
+    expect(nyaaKitVersion, '0.1.1');
     expect(NyaaPalette.kSeed, const Color(0xFF643E5B));
   });
 

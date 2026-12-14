@@ -42,6 +42,21 @@ void main() {
     expect(tapped, isTrue);
   });
 
+  testWidgets('setting tiles render inside a decorated settings section', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      themed(
+        const NyaaSettingsSection(
+          title: 'Appearance',
+          children: [NyaaSettingTile(title: 'Reduce motion', onTap: _noop)],
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('progress is clamped to the normalized range', (tester) async {
     await tester.pumpWidget(themed(const NyaaProgressBar(value: 2)));
 
@@ -83,6 +98,8 @@ void main() {
     expect(retried, isTrue);
   });
 }
+
+void _noop() {}
 
 class _ControlledSelect extends StatefulWidget {
   const _ControlledSelect();

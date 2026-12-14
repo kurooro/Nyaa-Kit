@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    deprecated_member_use: ignore
+    unnecessary_library_name: ignore
+include: package:flutter_lints/flutter.yaml
